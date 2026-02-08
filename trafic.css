@@ -1,0 +1,40 @@
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    margin: 0;
+  }
+  h1 {
+    margin-bottom: 20px;
+    color: #ffcc70;
+  }
+  /* Task 1: Traffic Light Structure */
+  .traffic-light {
+    background: #222;
+    padding: 25px;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 204, 112, 0.2);
+    border: 4px solid #333;
+  }
+  .light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #444; /* Default off color */
+    /* Task 5: Smooth Transitions */
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  /* Specific glow effects for each light */
+  #red.on { background: #ff3e3e; box-shadow: 0 0 30px #ff3e3e; }
+  #yellow.on { background: #ffcc00; box-shadow: 0 0 30px #ffcc00; }
+  #green.on { background: #00e676; box-shadow: 0 0 30px #00e676; }

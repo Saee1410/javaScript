@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9 – Random Dog Image Fetcher 🐶</title>
+<link rel="stylesheet" href="getdog.css">
+
+</head>
+<body>
+
+<h1>🐕 Random Dog Image Fetcher</h1>
+<button id="getDog">Get Dog 🐾</button>
+<p id="status">Click the button to see a cute dog!</p>
+<img id="dogImage" src="" alt="Dog will appear here 🐶">
+
+<script>
+  const button = document.getElementById("getDog");
+  const dogImage = document.getElementById("dogImage");
+  const status = document.getElementById("status");
+
+  // ✅ Async function with try...catch
+  async function fetchDog() {
+    try {
+      status.textContent = "Fetching doggo… 🐾";
+      dogImage.classList.remove("visible");
+      const res = await fetch("https://dog.ceo/api/breeds/image/random");
+
+      if (!res.ok) throw new Error("Network response was not ok");
+
+      const data = await res.json();
+      dogImage.src = data.message;
+
+      // Display dog with fade-in effect
+      dogImage.onload = () => {
+        dogImage.classList.add("visible");
+        status.textContent = "Here's your doggo! 🐶";
+      };
+    } catch (error) {
+      status.textContent = " Failed to fetch dog. Try again later!";
+      console.error(error);
+    }
+  }
+
+  button.addEventListener("click", fetchDog);
+</script>
+
+</body>
+</html> 

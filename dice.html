@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="dice.css">
+</head>
+<body>
+  
+  <h1>🎲 Dice Roll Game</h1>
+  <div class="dice" id="dice">⚀</div>
+  <br>
+  <button id="rollBtn">Roll Dice</button>
+  <div class="result" id="result">Click to start rolling!</div>
+
+  <script>
+    const dice = document.getElementById('dice');
+    const rollBtn = document.getElementById('rollBtn');
+    const result = document.getElementById('result');
+
+    // Task: Create a function that returns a Promise
+    function rollDice() {
+      return new Promise((resolve, reject) => {
+        // 1. Animation start
+        dice.classList.add('rolling');
+        result.textContent = 'Rolling... 🎲';
+        rollBtn.disable = true; // Roll hotana button disable kela
+        // 2. Simulate delay using setTimeout
+        setTimeout(() => {
+          dice.classList.remove('rolling');
+          let number = Math.floor(Math.random() * 6) + 1;
+          // Task: Handle success (resolve) or failure (reject)
+          if (number >= 1 && number <= 6) {
+            resolve(number);
+
+          }else{
+            reject('Invalid dice roll!');
+          }
+          rollBtn.disable = false;
+        }, 1000);
+      })
+    }
+
+    // Task: Chain using .then() and .catch()
+    rollBtn.addEventListener('click', () => {
+      rollDice()
+      .then(num => {
+        // Update dice face
+       const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+       dice.textContent = faces[num-1];
+        result.textContent = `You rolled a ${num}!`;
+        return num; // Passing result to next .then()
+      })
+      .then(num => {
+        // Checking for a win
+       if(num === 6) {
+        result.innerHTML += '<br><span style="color: #ffd166;">🎉 JackPot! You win!</span>';
+
+       } else {
+        result.textContent += ' Try again! 🤞';
+       }
+      })
+       .catch(err => {
+        result.textContent = `❌ Error: ${err}`;
+      }); 
+    })
+  </script>
+</body>
+</html>
+

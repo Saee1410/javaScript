@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="trafic.css">
+</head>
+<body>
+
+  <h1>🚦 Traffic Light Simulator</h1>
+
+  <div class="traffic-light">
+    <div id="red" class="light"></div>
+    <div id="yellow" class="light"></div>
+    <div id="green" class="light"></div>
+  </div>
+
+  <script>
+    const red = document.getElementById('red');
+    const yellow = document.getElementById('yellow');
+    const green = document.getElementById('green');
+
+    // Function to turn off all lights
+    function resetLights() {
+      red.classList.remove('on');
+      yellow.classList.remove('on');
+      green.classList.remove('on');
+    }
+
+    // Task 3: Chaining Using Callbacks
+    function turnOnRed(callbacks){
+      resetLights();
+      red.classList.add('on');
+      // Task 2: setTimeout for 3 seconds
+      setTimeout(callbacks, 3000);
+    }
+
+    function turnOnYellow(callbacks){
+      resetLights();
+      yellow.classList.add('on');
+      // Task 2: setTimeout for 2 seconds
+      setTimeout(callbacks, 2000);
+    }
+
+    function turnOnGreen(callbacks){
+      resetLights();
+      green.classList.add('on');
+      // Task 2: setTimeout for 3 seconds 
+      setTimeout(callbacks, 3000);
+    }
+
+    // Task 4: Bonus - Infinite Cycle using Recursion
+    function startTrafficCycle() {
+      turnOnRed(() => {
+        turnOnYellow(() => {
+          turnOnGreen(() => {
+            // Cycle repeats forever
+            startTrafficCycle();
+          });
+        });
+      });
+    }
+    
+    // Initializing the process
+    startTrafficCycle();
+  </script>
+  
+</body>
+</html>

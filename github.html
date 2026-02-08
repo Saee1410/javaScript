@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 10 – GitHub Profile Viewer</title>
+    <link rel="stylesheet" href="github.css" />
+</head>
+<body>
+  <h2>🔍 GitHub Profile Viewer</h2>
+  <input id="username" type="text" placeholder="Enter GitHub username" />
+  <button id="fetchBtn">Fetch Profile</button>
+  <div class="card" id="profile"></div>
+
+  <script>
+    const fetchBtn = document.getElementById('fetchBtn');
+    const profileDiv = document.getElementById('profile');
+
+    fetchBtn.addEventListener('click', () => {
+      const username = document.getElementById('username').value;
+      if (!username) return alert('Please enter a username!');
+
+      fetch(`https://api.github.com/users/${username}`)
+        .then(response => {
+          if (!response.ok) throw new Error('User not found');
+          return response.json();
+        })
+        .then(data => {
+          profileDiv.innerHTML = `
+            <img src="${data.avatar_url}" alt="Avatar" />
+            <h3>${data.name || 'No Name'}</h3>
+            <p>${data.bio || 'No bio available'}</p>
+            <p>Repos: ${data.public_repos}</p>
+            <p>Followers: ${data.followers}</p>
+          `;
+        })
+        .catch(err => {
+          profileDiv.innerHTML = `<p style='color:red;'>${err.message}</p>`;
+        });
+    });
+  </script>
+</body>
+</html>
